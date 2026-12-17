@@ -1,0 +1,11 @@
+@model VerifyVm
+<div class="row justify-content-center"><div class="col-md-5">
+<h2 class="h4">@L["verify_title"]</h2>
+<p class="text-muted">@L["verify_hint"]</p>
+<div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+<form asp-controller="Account" asp-action="VerifyPhone" method="post">
+    <div class="mb-3"><input name="Code" class="form-control" inputmode="numeric" maxlength="6" dir="ltr" placeholder="123456" /></div>
+    <button class="btn btn-primary">@L["verify"]</button>
+    <a class="ms-2" asp-controller="Demo" asp-action="Outbox">@L["sms_outbox"]</a>
+</form>
+</div></div>

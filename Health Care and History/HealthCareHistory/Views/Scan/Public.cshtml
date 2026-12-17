@@ -1,0 +1,19 @@
+@model PublicSummaryVm
+<div class="row justify-content-center"><div class="col-md-6">
+<div class="card border-info">
+    <div class="card-header fw-bold">@L["public_title"]</div>
+    <div class="card-body">
+        <p class="small text-muted">@L["public_note"]</p>
+        <dl class="row">
+            <dt class="col-5">@L["blood_type"]</dt><dd class="col-7">@(string.IsNullOrEmpty(Model.BloodType) ? "-" : Model.BloodType)</dd>
+            <dt class="col-5">@L["chronic"]</dt><dd class="col-7">@(string.IsNullOrEmpty(Model.Chronic) ? "-" : Model.Chronic)</dd>
+            <dt class="col-5">@L["current_meds"]</dt>
+            <dd class="col-7">
+                @if (!Model.Meds.Any()) { <span>-</span> }
+                @foreach (var m in Model.Meds) { <div>@m.Name @m.Dose</div> }
+            </dd>
+        </dl>
+        <a class="btn btn-sm btn-outline-primary" asp-controller="Account" asp-action="Login">@L["specialist_login"]</a>
+    </div>
+</div>
+</div></div>

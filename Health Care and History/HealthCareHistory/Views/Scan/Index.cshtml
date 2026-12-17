@@ -1,0 +1,41 @@
+@model List<OpenSessionRow>
+<h2 class="h4">@L["scan_title"]</h2>
+<div class="row g-3">
+    <div class="col-md-6">
+        <div class="card"><div class="card-body">
+            <button type="button" id="startScan" class="btn btn-primary mb-2">@L["start_camera"]</button>
+            <div id="reader" style="max-width:360px"></div>
+            <hr />
+            <form asp-controller="Scan" asp-action="Lookup" method="post">
+                <label class="form-label">@L["paste_code"]</label>
+                <input name="code" class="form-control mb-2" dir="ltr" placeholder="http://.../p/xxxxxxxx" />
+                <button class="btn btn-outline-primary">@L["open_file"]</button>
+            </form>
+        </div></div>
+    </div>
+    <div class="col-md-6">
+        <div class="card"><div class="card-header fw-bold">@L["open_files"]</div>
+            <div class="card-body">
+                @if (!Model.Any()) { <p class="text-muted">@L["none"]</p> }
+                @foreach (var r in Model)
+                {
+                    <div class="d-flex justify-content-between align-items-center border-bottom py-2">
+                        <div>@r.PatientName <span class="badge @(r.Mode == AccessMode.Emergency ? "bg-danger" : "bg-secondary")">@(r.Mode == AccessMode.Emergency ? L["mode_emergency"] : L["mode_scan"])</span>
+                            <div class="small text-muted">@r.OpenedAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</div></div>
+                        <a class="btn btn-sm btn-primary" asp-controller="File" asp-action="Open" asp-route-id="@r.SessionId">@L["open_file"]</a>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
+<script>
+    document.getElementById('startScan').addEventListener('click', function () {
+        var s = new Html5Qrcode('reader');
+        s.start({ facingMode: 'environment' }, { fps: 10, qrbox: 240 }, function (text) {
+            var m = /([0-9a-fA-F]{32})/.exec(text);
+            if (m) { s.stop().catch(function () { }); window.location = '/p/' + m[1].toLowerCase(); }
+        }, function () { }).catch(function (e) { alert(e); });
+    });
+</script>

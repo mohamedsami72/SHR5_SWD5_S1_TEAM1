@@ -1,0 +1,38 @@
+@model PatientFileVm
+@{ string Dt(DateTime d) => d.ToLocalTime().ToString("yyyy-MM-dd HH:mm"); var unread = Model.Notifications.Count(n => !n.IsRead); var confirmMsg = L["qr_regen_confirm"]; }
+<div class="row g-3 mb-3">
+    <div class="col-md-4">
+        <div class="card h-100"><div class="card-header fw-bold">@L["my_qr"]</div>
+            <div class="card-body text-center">
+                <div id="qr" class="d-inline-block bg-white p-2"></div>
+                <p class="small text-muted mt-2">@L["qr_permanent"]</p>
+                <p class="small text-break" dir="ltr">@Model.QrUrl</p>
+                <button type="button" class="btn btn-outline-secondary btn-sm" onclick="window.print()">@L["print"]</button>
+                <form asp-controller="Patient" asp-action="RegenerateQr" method="post" class="mt-2" onsubmit="return confirm('@confirmMsg');">
+                    <button class="btn btn-outline-danger btn-sm">@L["qr_regen"]</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <div class="card h-100"><div class="card-header fw-bold">@L["notifications"] @if (unread > 0) { <span class="badge bg-danger">@unread</span> }</div>
+            <div class="card-body">
+                @if (!Model.Notifications.Any()) { <p class="text-muted">@L["none"]</p> }
+                @foreach (var n in Model.Notifications)
+                {
+                    <div class="border-bottom py-1 @(n.IsRead ? "text-muted" : "fw-bold")">@(L.IsAr ? n.MessageAr : n.MessageEn) <span class="small">· @Dt(n.CreatedAt)</span></div>
+                }
+                @if (unread > 0)
+                {
+                    <form asp-controller="Patient" asp-action="MarkRead" method="post" class="mt-2"><button class="btn btn-sm btn-outline-primary">@L["mark_read"]</button></form>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+<div class="alert alert-info small">@L["patient_readonly"]</div>
+@await Html.PartialAsync("_FileBody", Model)
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+    new QRCode(document.getElementById("qr"), { text: "@Model.QrUrl", width: 200, height: 200 });
+</script>

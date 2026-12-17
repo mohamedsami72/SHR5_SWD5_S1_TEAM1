@@ -1,0 +1,8 @@
+bin/
+obj/
+.vs/
+App_Data/
+*.user
+*.zip
+*.rar
+*.7z

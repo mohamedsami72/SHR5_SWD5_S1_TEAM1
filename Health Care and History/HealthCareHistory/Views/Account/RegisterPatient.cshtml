@@ -1,0 +1,14 @@
+@model RegisterPatientVm
+<div class="row justify-content-center"><div class="col-md-6">
+<h2 class="h4">@L["nav_reg_patient"]</h2>
+<div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+<form asp-controller="Account" asp-action="RegisterPatient" method="post">
+    <div class="mb-2"><label class="form-label">@L["full_name"]</label><input name="FullName" class="form-control" value="@Model.FullName" /></div>
+    <div class="mb-2"><label class="form-label">@L["national_id"]</label><input name="NationalId" class="form-control" maxlength="14" dir="ltr" value="@Model.NationalId" /></div>
+    <div class="mb-2"><label class="form-label">@L["phone"]</label><input name="Phone" class="form-control" dir="ltr" value="@Model.Phone" /></div>
+    <div class="mb-2"><label class="form-label">@L["address"]</label><input name="Address" class="form-control" value="@Model.Address" /></div>
+    <div class="mb-2"><label class="form-label">@L["password"]</label><input type="password" name="Password" class="form-control" dir="ltr" /><div class="form-text">@L["pwd_hint"]</div></div>
+    <div class="mb-3"><label class="form-label">@L["confirm_password"]</label><input type="password" name="Confirm" class="form-control" dir="ltr" /></div>
+    <button class="btn btn-primary">@L["register"]</button>
+</form>
+</div></div>

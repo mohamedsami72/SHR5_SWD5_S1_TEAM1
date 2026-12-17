@@ -1,0 +1,21 @@
+@model RegisterSpecialistVm
+<div class="row justify-content-center"><div class="col-md-6">
+<h2 class="h4">@L["nav_reg_specialist"]</h2>
+<p class="text-muted small">@L["spec_hint"]</p>
+<div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+<form asp-controller="Account" asp-action="RegisterSpecialist" method="post">
+    <div class="mb-2"><label class="form-label">@L["role"]</label>
+        <select name="Role" class="form-select">
+            <option value="Doctor" selected="@(Model.Role == UserRole.Doctor)">@L["role_Doctor"]</option>
+            <option value="Pharmacist" selected="@(Model.Role == UserRole.Pharmacist)">@L["role_Pharmacist"]</option>
+            <option value="Nurse" selected="@(Model.Role == UserRole.Nurse)">@L["role_Nurse"]</option>
+            <option value="LabDoctor" selected="@(Model.Role == UserRole.LabDoctor)">@L["role_LabDoctor"]</option>
+        </select></div>
+    <div class="mb-2"><label class="form-label">@L["national_id"]</label><input name="NationalId" class="form-control" maxlength="14" dir="ltr" value="@Model.NationalId" /></div>
+    <div class="mb-2"><label class="form-label">@L["license"]</label><input name="LicenseNumber" class="form-control" dir="ltr" value="@Model.LicenseNumber" /></div>
+    <div class="mb-2"><label class="form-label">@L["phone"]</label><input name="Phone" class="form-control" dir="ltr" value="@Model.Phone" /></div>
+    <div class="mb-2"><label class="form-label">@L["password"]</label><input type="password" name="Password" class="form-control" dir="ltr" /><div class="form-text">@L["pwd_hint"]</div></div>
+    <div class="mb-3"><label class="form-label">@L["confirm_password"]</label><input type="password" name="Confirm" class="form-control" dir="ltr" /></div>
+    <button class="btn btn-primary">@L["register"]</button>
+</form>
+</div></div>

@@ -1,0 +1,11 @@
+@model PatientFileVm
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+    <div>
+        <h2 class="h4 mb-0">@Model.Patient.FullName</h2>
+        <span class="badge @(Model.Mode == AccessMode.Emergency ? "bg-danger" : "bg-secondary")">@(Model.Mode == AccessMode.Emergency ? L["mode_emergency"] : L["mode_scan"])</span>
+    </div>
+    <form asp-controller="File" asp-action="Close" asp-route-id="@Model.SessionId" method="post">
+        <button class="btn btn-warning">@L["close_file"]</button>
+    </form>
+</div>
+@await Html.PartialAsync("_FileBody", Model)

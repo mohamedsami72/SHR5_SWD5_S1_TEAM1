@@ -1,0 +1,207 @@
+@model PatientFileVm
+@{
+    string Dt(DateTime d) => d.ToLocalTime().ToString("yyyy-MM-dd HH:mm");
+    var bloodTypes = new[] { "A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-" };
+}
+
+<div class="card mb-3">
+    <div class="card-header fw-bold">@L["personal_info"]</div>
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-3">@L["full_name"]</dt><dd class="col-sm-9">@Model.Patient.FullName</dd>
+            <dt class="col-sm-3">@L["national_id"]</dt><dd class="col-sm-9">@Model.NationalId</dd>
+            <dt class="col-sm-3">@L["phone"]</dt><dd class="col-sm-9">@Model.Patient.Phone</dd>
+            <dt class="col-sm-3">@L["address"]</dt><dd class="col-sm-9">@Model.Patient.Address</dd>
+        </dl>
+    </div>
+</div>
+
+<div class="card mb-3">
+    <div class="card-header fw-bold">@L["medical_info"]</div>
+    <div class="card-body">
+        <dl class="row mb-2">
+            <dt class="col-sm-3">@L["blood_type"]</dt><dd class="col-sm-9">@Model.Info.BloodType</dd>
+            <dt class="col-sm-3">@L["chronic"]</dt><dd class="col-sm-9">@Model.Info.ChronicDiseases</dd>
+            <dt class="col-sm-3">@L["allergies"]</dt><dd class="col-sm-9">@Model.Info.Allergies</dd>
+        </dl>
+        @if (Model.CanEditInfo)
+        {
+            <details>
+                <summary class="text-primary">@L["edit"]</summary>
+                <form asp-controller="File" asp-action="SaveMedicalInfo" method="post" class="mt-2">
+                    <input type="hidden" name="sid" value="@Model.SessionId" />
+                    <div class="mb-2">
+                        <label class="form-label">@L["blood_type"]</label>
+                        <select name="bloodType" class="form-select">
+                            <option value="">-</option>
+                            @foreach (var bt in bloodTypes)
+                            {
+                                <option value="@bt" selected="@(Model.Info.BloodType == bt)">@bt</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="mb-2"><label class="form-label">@L["chronic"]</label><input name="chronicDiseases" class="form-control" value="@Model.Info.ChronicDiseases" /></div>
+                    <div class="mb-2"><label class="form-label">@L["allergies"]</label><input name="allergies" class="form-control" value="@Model.Info.Allergies" /></div>
+                    <button class="btn btn-primary btn-sm">@L["save"]</button>
+                </form>
+            </details>
+        }
+    </div>
+</div>
+
+<div class="card mb-3">
+    <div class="card-header fw-bold">@L["illnesses"]</div>
+    <div class="card-body">
+        @if (!Model.Illnesses.Any()) { <p class="text-muted">@L["none"]</p> }
+        @foreach (var i in Model.Illnesses)
+        {
+            <div class="border rounded p-2 mb-2">
+                <div class="fw-bold">@i.Title</div>
+                <div>@i.Diagnosis</div>
+                <div class="text-muted small">@i.Notes</div>
+                <div class="text-muted small">@i.DoctorName · @Dt(i.CreatedAt)</div>
+                @if (Model.CanEditIllness)
+                {
+                    <details>
+                        <summary class="text-primary small">@L["edit"]</summary>
+                        <form asp-controller="File" asp-action="SaveIllness" method="post" class="mt-2">
+                            <input type="hidden" name="sid" value="@Model.SessionId" />
+                            <input type="hidden" name="id" value="@i.Id" />
+                            <input name="title" class="form-control mb-1" value="@i.Title" placeholder="@L["title"]" />
+                            <input name="diagnosis" class="form-control mb-1" value="@i.Diagnosis" placeholder="@L["diagnosis"]" />
+                            <input name="notes" class="form-control mb-1" value="@i.Notes" placeholder="@L["notes"]" />
+                            <button class="btn btn-primary btn-sm">@L["save"]</button>
+                        </form>
+                    </details>
+                }
+            </div>
+        }
+        @if (Model.CanEditIllness)
+        {
+            <form asp-controller="File" asp-action="SaveIllness" method="post" class="border-top pt-2">
+                <div class="fw-bold mb-1">@L["add_illness"]</div>
+                <input type="hidden" name="sid" value="@Model.SessionId" />
+                <input type="hidden" name="id" value="0" />
+                <input name="title" class="form-control mb-1" placeholder="@L["title"]" />
+                <input name="diagnosis" class="form-control mb-1" placeholder="@L["diagnosis"]" />
+                <input name="notes" class="form-control mb-1" placeholder="@L["notes"]" />
+                <button class="btn btn-success btn-sm">@L["add"]</button>
+            </form>
+        }
+    </div>
+</div>
+
+<div class="card mb-3">
+    <div class="card-header fw-bold">@L["medications"]</div>
+    <div class="card-body">
+        @if (!Model.Medications.Any()) { <p class="text-muted">@L["none"]</p> }
+        @foreach (var m in Model.Medications)
+        {
+            <div class="border rounded p-2 mb-2">
+                <div class="fw-bold">@m.Name <span class="badge @(m.IsCurrent ? "bg-success" : "bg-secondary")">@(m.IsCurrent ? L["current"] : L["stopped"])</span></div>
+                <div>@m.Dose · @m.Frequency</div>
+                <div class="text-muted small">@m.DoctorName · @Dt(m.CreatedAt)</div>
+                @if (Model.CanEditMeds)
+                {
+                    <details>
+                        <summary class="text-primary small">@L["edit"]</summary>
+                        <form asp-controller="File" asp-action="SaveMedication" method="post" class="mt-2">
+                            <input type="hidden" name="sid" value="@Model.SessionId" />
+                            <input type="hidden" name="id" value="@m.Id" />
+                            <input name="name" class="form-control mb-1" value="@m.Name" placeholder="@L["med_name"]" />
+                            <input name="dose" class="form-control mb-1" value="@m.Dose" placeholder="@L["dose"]" />
+                            <input name="frequency" class="form-control mb-1" value="@m.Frequency" placeholder="@L["frequency"]" />
+                            <label class="form-check-label"><input type="checkbox" name="isCurrent" value="true" class="form-check-input" checked="@m.IsCurrent" /> @L["current"]</label>
+                            <div><button class="btn btn-primary btn-sm mt-1">@L["save"]</button></div>
+                        </form>
+                    </details>
+                }
+            </div>
+        }
+        @if (Model.CanEditMeds)
+        {
+            <form asp-controller="File" asp-action="SaveMedication" method="post" class="border-top pt-2">
+                <div class="fw-bold mb-1">@L["add_medication"]</div>
+                <input type="hidden" name="sid" value="@Model.SessionId" />
+                <input type="hidden" name="id" value="0" />
+                <input name="name" class="form-control mb-1" placeholder="@L["med_name"]" />
+                <input name="dose" class="form-control mb-1" placeholder="@L["dose"]" />
+                <input name="frequency" class="form-control mb-1" placeholder="@L["frequency"]" />
+                <label class="form-check-label"><input type="checkbox" name="isCurrent" value="true" class="form-check-input" checked="checked" /> @L["current"]</label>
+                <div><button class="btn btn-success btn-sm mt-1">@L["add"]</button></div>
+            </form>
+        }
+    </div>
+</div>
+
+<div class="card mb-3">
+    <div class="card-header fw-bold">@L["given_meds"]</div>
+    <div class="card-body">
+        @if (!Model.Given.Any()) { <p class="text-muted">@L["none"]</p> }
+        @foreach (var g in Model.Given)
+        {
+            <div class="border rounded p-2 mb-2">
+                <div class="fw-bold">@g.MedicationName <span class="text-muted">@g.Dose</span></div>
+                <div class="text-muted small">@g.Notes</div>
+                <div class="text-muted small">@g.GivenByName (@L["role_" + g.GivenByRole.ToString()]) · @Dt(g.GivenAt)</div>
+                @if (Model.CanGive && g.GivenById == Model.ViewerId)
+                {
+                    <details>
+                        <summary class="text-primary small">@L["edit"]</summary>
+                        <form asp-controller="File" asp-action="SaveMedGiven" method="post" class="mt-2">
+                            <input type="hidden" name="sid" value="@Model.SessionId" />
+                            <input type="hidden" name="id" value="@g.Id" />
+                            <input name="medicationName" class="form-control mb-1" value="@g.MedicationName" placeholder="@L["med_name"]" />
+                            <input name="dose" class="form-control mb-1" value="@g.Dose" placeholder="@L["dose"]" />
+                            <input name="notes" class="form-control mb-1" value="@g.Notes" placeholder="@L["notes"]" />
+                            <button class="btn btn-primary btn-sm">@L["save"]</button>
+                        </form>
+                    </details>
+                }
+            </div>
+        }
+        @if (Model.CanGive)
+        {
+            <form asp-controller="File" asp-action="SaveMedGiven" method="post" class="border-top pt-2">
+                <div class="fw-bold mb-1">@L["add_given"]</div>
+                <input type="hidden" name="sid" value="@Model.SessionId" />
+                <input type="hidden" name="id" value="0" />
+                <input name="medicationName" class="form-control mb-1" placeholder="@L["med_name"]" />
+                <input name="dose" class="form-control mb-1" placeholder="@L["dose"]" />
+                <input name="notes" class="form-control mb-1" placeholder="@L["notes"]" />
+                <button class="btn btn-success btn-sm">@L["add"]</button>
+            </form>
+        }
+    </div>
+</div>
+
+<div class="card mb-3">
+    <div class="card-header fw-bold">@L["labs"]</div>
+    <div class="card-body">
+        @if (!Model.Labs.Any()) { <p class="text-muted">@L["none"]</p> }
+        @foreach (var l in Model.Labs)
+        {
+            <div class="border rounded p-2 mb-2">
+                <div class="fw-bold">@l.TestName</div>
+                <div>@l.Summary</div>
+                <div class="text-muted small">@l.LabDoctorName · @Dt(l.CreatedAt)</div>
+                @if (l.StoredName != null)
+                {
+                    <a class="btn btn-outline-primary btn-sm mt-1" asp-controller="Lab" asp-action="Download" asp-route-id="@l.Id">@L["download"] (@l.FileName)</a>
+                }
+            </div>
+        }
+        @if (Model.CanLab)
+        {
+            <form asp-controller="File" asp-action="SaveLab" method="post" enctype="multipart/form-data" class="border-top pt-2">
+                <div class="fw-bold mb-1">@L["add_lab"]</div>
+                <input type="hidden" name="sid" value="@Model.SessionId" />
+                <input name="testName" class="form-control mb-1" placeholder="@L["test_name"]" />
+                <input name="summary" class="form-control mb-1" placeholder="@L["result_summary"]" />
+                <input type="file" name="file" class="form-control mb-1" accept=".pdf,.png,.jpg,.jpeg,.webp" />
+                <div class="text-muted small mb-1">@L["file_hint"]</div>
+                <button class="btn btn-success btn-sm">@L["add"]</button>
+            </form>
+        }
+    </div>
+</div>

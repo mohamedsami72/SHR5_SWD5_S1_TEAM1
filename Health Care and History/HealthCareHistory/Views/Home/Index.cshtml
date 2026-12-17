@@ -1,0 +1,113 @@
+@using Microsoft.Extensions.Configuration
+@inject IConfiguration Cfg
+@{
+    bool ar = L.IsAr;
+    string T(string a, string e) => ar ? a : e;
+}
+<section class="hero mb-4">
+    <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+            <span class="hero-badge rise"><span class="dot"></span>@T("السجل الطبي الذكي", "Smart Medical Record")</span>
+            <h1 class="rise d1">@T("ملفك الطبي كله", "Your whole medical file,") <span class="grad">@T("في مكان واحد وآمن", "in one safe place")</span></h1>
+            <p class="lead rise d2">@L["home_intro"]</p>
+            <div class="role-chips rise d3">
+                <span class="role-chip">&#129658; @T("طبيب", "Doctor")</span>
+                <span class="role-chip">&#128138; @T("صيدلي", "Pharmacist")</span>
+                <span class="role-chip">&#128137; @T("تمريض / إسعاف", "Nurse / Paramedic")</span>
+                <span class="role-chip">&#129514; @T("طبيب معمل", "Lab Doctor")</span>
+            </div>
+        </div>
+        <div class="col-lg-5">
+            <div class="hero-art" dir="ltr" aria-hidden="true">
+                <div class="art-card">
+                    <svg class="shield" width="96" height="96" viewBox="0 0 96 96">
+                        <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f8b8d"/><stop offset="1" stop-color="#2aa6d6"/></linearGradient></defs>
+                        <path d="M48 6 L82 19 V46 C82 66 68 82 48 90 C28 82 14 66 14 46 V19 Z" fill="url(#g1)"/>
+                        <rect x="42" y="28" width="12" height="40" rx="3" fill="#fff"/>
+                        <rect x="28" y="42" width="40" height="12" rx="3" fill="#fff"/>
+                    </svg>
+                    <svg class="heart-line" width="220" height="60" viewBox="0 0 220 60" preserveAspectRatio="none">
+                        <path d="M0 32 H62 L76 32 L88 8 L102 54 L116 20 L126 32 H220"/>
+                    </svg>
+                    <small>Health Care and History</small>
+                </div>
+                <div class="art-chip chip-qr">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0f8b8d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h3M20 17v4"/></svg>
+                    QR
+                </div>
+                <div class="art-chip chip-sos">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c8443a" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+                    @T("طوارئ", "Emergency")
+                </div>
+                <div class="art-chip chip-lab">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0a6568" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-9V3"/><path d="M7.5 15h9"/></svg>
+                    @T("تحاليل", "Labs")
+                </div>
+                <div class="art-chip chip-ok">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2fa37a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>
+                    @T("موثّق", "Verified")
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3">
+        <div class="feature">
+            <div class="ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h3M20 17v4"/></svg></div>
+            <h3>@T("QR ثابت", "Permanent QR")</h3>
+            <p>@T("كود واحد يفتح ملفك للمتخصصين المعتمدين فقط.", "One code that opens your file for verified specialists only.")</p>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="feature alert-f">
+            <div class="ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.6-9.2-9.2C1.2 8.4 3 5 6.4 5c2 0 3.4 1.1 4.2 2.4h2.8C14.2 6.1 15.6 5 17.6 5 21 5 22.8 8.4 21.2 11.8 19 16.4 12 21 12 21z"/></svg></div>
+            <h3>@T("وضع الطوارئ", "Emergency Mode")</h3>
+            <p>@T("ملخص طبي سريع للحالات الحرجة.", "A quick medical summary for critical moments.")</p>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="feature">
+            <div class="ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div>
+            <h3>@T("متخصصون معتمدون", "Verified Specialists")</h3>
+            <p>@T("أطباء وصيادلة وتمريض وأطباء معامل برقم ترخيص.", "Doctors, pharmacists, nurses and lab doctors with licence numbers.")</p>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="feature">
+            <div class="ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg></div>
+            <h3>@T("سجل كامل للوصول", "Full Access Log")</h3>
+            <p>@T("كل فتح للملف وحفظ للبيانات بيتسجل.", "Every file opening and data save is recorded.")</p>
+        </div>
+    </div>
+</div>
+
+<h2 class="section-title h4">@T("إزاي بيشتغل؟", "How does it work?")</h2>
+<div class="steps mb-4">
+    <div class="step"><div class="num">1</div><h3>@T("سجّل واحصل على QR", "Sign up & get your QR")</h3><p>@T("ملفك الطبي يتجمع في مكان واحد بكود ثابت.", "Your medical file lives in one place behind a permanent code.")</p></div>
+    <div class="step"><div class="num">2</div><h3>@T("المتخصص يمسح الكود", "A specialist scans it")</h3><p>@T("المتخصص المعتمد فقط هو اللي يقدر يفتح الملف.", "Only a verified specialist can open the file.")</p></div>
+    <div class="step"><div class="num">3</div><h3>@T("كل خطوة بتتسجل", "Every step is logged")</h3><p>@T("فتح الملف وحفظ البيانات بيتسجلوا للمراجعة.", "Opening the file and saving data are recorded for review.")</p></div>
+</div>
+@if (Cfg.GetValue<bool>("Demo:Enabled"))
+{
+    <div class="card">
+        <div class="card-header">@L["demo_accounts"]</div>
+        <div class="card-body">
+            <p class="small text-muted">@L["demo_note"]</p>
+            <table class="table table-sm" dir="ltr">
+                <thead><tr><th>Role</th><th>National ID</th><th>License</th><th>Password</th></tr></thead>
+                <tbody>
+                    <tr><td>Patient</td><td>29001010100011</td><td>-</td><td>Pass@123</td></tr>
+                    <tr><td>Doctor</td><td>28001010100021</td><td>D-1001</td><td>Pass@123</td></tr>
+                    <tr><td>Pharmacist</td><td>28501010100031</td><td>P-2001</td><td>Pass@123</td></tr>
+                    <tr><td>Nurse / Paramedic</td><td>29501010100041</td><td>N-3001</td><td>Pass@123</td></tr>
+                    <tr><td>Lab Doctor</td><td>28201010100051</td><td>L-4001</td><td>Pass@123</td></tr>
+                </tbody>
+            </table>
+            <p class="small mb-1">@L["demo_reg"]</p>
+            <div class="small" dir="ltr">Doctor 28101010100061 / D-1002 · Nurse 29601010100071 / N-3002 · Pharmacist 28601010100081 / P-2002 · Lab 28301010100091 / L-4002</div>
+            <a class="btn btn-sm btn-outline-secondary mt-2" asp-controller="Demo" asp-action="Outbox">@L["sms_outbox"]</a>
+        </div>
+    </div>
+}

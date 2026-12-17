@@ -1,0 +1,10 @@
+@model ForgotVm
+<div class="row justify-content-center"><div class="col-md-5">
+<h2 class="h4">@L["forgot_title"]</h2>
+<form asp-controller="Account" asp-action="Forgot" method="post">
+    <div class="mb-2"><label class="form-label">@L["national_id"]</label><input name="NationalId" class="form-control" maxlength="14" dir="ltr" /></div>
+    <div class="mb-3"><label class="form-label">@L["phone"]</label><input name="Phone" class="form-control" dir="ltr" /></div>
+    <button class="btn btn-primary">@L["send_temp"]</button>
+    <a class="ms-2" asp-controller="Demo" asp-action="Outbox">@L["sms_outbox"]</a>
+</form>
+</div></div>
