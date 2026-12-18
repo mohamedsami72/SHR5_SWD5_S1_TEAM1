@@ -1,0 +1,39 @@
+digraph HealthCareHistory {
+  graph [rankdir=LR, splines=ortho, nodesep=0.35, ranksep=0.8, bgcolor="white",
+         label="Health Care and History — Database ERD", labelloc="t", fontsize=20];
+  node [shape=record, fontname="Arial", fontsize=9, margin="0.08,0.05"];
+  edge [fontname="Arial", fontsize=8, arrowsize=0.7];
+
+  Roles [label="{Roles|PK RoleId\\lUQ RoleCode\\lNameEn\\lNameAr\\l}"];
+  Users [label="{Users|PK UserId\\lFK RoleId\\lNationalIdCipher\\lNationalIdLookupHash\\lPhoneCipher\\lPasswordHash\\l}"];
+  Licensed [label="{LicensedProfessionals|PK LicensedProfessionalId\\lFK RoleId\\lNationalIdLookupHash\\lLicenseNumber\\lIsValid\\l}"];
+  Phone [label="{PhoneVerification|PK PhoneVerificationId\\lFK UserId\\lPhoneLookupHash\\lCodeHash\\lExpiresAt\\l}"];
+  Medical [label="{MedicalInfo|PK/FK PatientId\\lBloodType\\lChronicDiseases\\lFK LastUpdatedBy\\l}"];
+  Illness [label="{IllnessRecords|PK IllnessRecordId\\lFK PatientId\\lFK RecordedBy\\lDiagnosis\\l}"];
+  Meds [label="{Medications|PK MedicationId\\lFK PatientId\\lFK PrescribedBy\\lMedicationName\\l}"];
+  Given [label="{MedicationGiven|PK MedicationGivenId\\lFK PatientId\\lFK MedicationId\\lFK GivenBy\\lMedicationName\\l}"];
+  Labs [label="{LabResults|PK LabResultId\\lFK PatientId\\lFK UploadedBy\\lFileStorageKey\\lResultType\\l}"];
+  Codes [label="{AccessCodes|PK AccessCodeId\\lFK PatientId\\lTokenHash\\lExpiresAt\\lIsActive\\l}"];
+  Sessions [label="{PatientAccessSessions|PK AccessSessionId\\lFK PatientId\\lFK SpecialistId\\lFK AccessCodeId\\lClosedAt\\l}"];
+  Emergency [label="{EmergencyAccessSessions|PK EmergencySessionId\\lFK PatientId\\lFK NurseId\\lStartedAt\\l}"];
+  Resets [label="{PasswordResets|PK PasswordResetId\\lFK UserId\\lTokenHash\\lExpiresAt\\lUsedAt\\l}"];
+  Notifications [label="{Notifications|PK NotificationId\\lFK PatientId\\lFK RelatedUserId\\lReadAt\\l}"];
+  Audit [label="{AuditLog|PK AuditLogId\\lFK ActorUserId\\lFK PatientId\\lActionType\\lOccurredAt\\l}"];
+
+  Roles -> Users [label="1 : many"];
+  Roles -> Licensed [label="1 : many"];
+  Users -> Phone [label="1 : many"];
+  Users -> Medical [label="patient"];
+  Users -> Illness [label="patient / recorder"];
+  Users -> Meds [label="patient / prescriber"];
+  Users -> Given [label="patient / giver"];
+  Meds -> Given [label="0..1 : many"];
+  Users -> Labs [label="patient / uploader"];
+  Users -> Codes [label="patient"];
+  Users -> Sessions [label="patient / specialist"];
+  Codes -> Sessions [label="1 : many"];
+  Users -> Emergency [label="patient / nurse"];
+  Users -> Resets [label="1 : many"];
+  Users -> Notifications [label="patient / related user"];
+  Users -> Audit [label="actor / patient"];
+}

@@ -1,0 +1,28 @@
+# Visual Studio / .NET
+.vs/
+bin/
+obj/
+*.user
+*.suo
+*.cache
+
+# Local configuration and secrets
+appsettings.Development.json
+secrets.json
+.env
+.env.*
+
+# SQL Server local files / backups
+*.mdf
+*.ldf
+*.bak
+*.trn
+
+# Patient uploads / generated private files
+Uploads/
+MedicalFiles/
+PrivateStorage/
+
+# OS
+.DS_Store
+Thumbs.db
