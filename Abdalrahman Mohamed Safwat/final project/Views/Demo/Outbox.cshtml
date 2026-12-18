@@ -1,0 +1,12 @@
+@model List<SmsMessage>
+<h2 class="h4">@L["sms_outbox"]</h2>
+<p class="text-muted small">@L["sms_note"]</p>
+<table class="table table-sm">
+    <thead><tr><th>@L["phone"]</th><th>@L["message"]</th><th>@L["time"]</th></tr></thead>
+    <tbody>
+    @foreach (var s in Model)
+    {
+        <tr><td dir="ltr">@s.Phone</td><td dir="ltr">@s.Body</td><td>@s.CreatedAt.ToLocalTime().ToString("HH:mm:ss")</td></tr>
+    }
+    </tbody>
+</table>

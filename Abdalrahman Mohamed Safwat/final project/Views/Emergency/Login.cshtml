@@ -1,0 +1,16 @@
+@model LoginVm
+<div class="row justify-content-center"><div class="col-md-5">
+<div class="card border-danger">
+    <div class="card-header bg-danger text-white fw-bold">@L["nav_emergency"]</div>
+    <div class="card-body">
+        <p>@L["em_step2"]</p>
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+        <form asp-controller="Emergency" asp-action="Login" method="post">
+            <div class="mb-2"><label class="form-label">@L["nurse_nid"]</label><input name="NationalId" class="form-control" maxlength="14" dir="ltr" /></div>
+            <div class="mb-3"><label class="form-label">@L["password"]</label><input type="password" name="Password" class="form-control" dir="ltr" /></div>
+            <button class="btn btn-danger">@L["open_file"]</button>
+        </form>
+        <p class="small text-muted mt-2">@L["em_note"]</p>
+    </div>
+</div>
+</div></div>
