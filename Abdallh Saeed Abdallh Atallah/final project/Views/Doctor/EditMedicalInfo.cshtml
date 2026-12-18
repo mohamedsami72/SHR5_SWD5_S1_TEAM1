@@ -1,0 +1,30 @@
+@model MedicalInfoEditVm
+@{ var bloodTypes = new[] { "A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-" }; }
+<h2 class="h4 mb-3">@L["medical_info"] - @Model.PatientName</h2>
+<form asp-action="EditMedicalInfo" method="post" class="card card-body">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <input type="hidden" asp-for="SessionId" />
+    <div class="mb-3">
+        <label asp-for="BloodType" class="form-label">@L["blood_type"]</label>
+        <select asp-for="BloodType" class="form-select">
+            <option value="">-</option>
+            @foreach (var bt in bloodTypes)
+            {
+                <option value="@bt">@bt</option>
+            }
+        </select>
+        <span asp-validation-for="BloodType" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="ChronicDiseases" class="form-label">@L["chronic"]</label>
+        <textarea asp-for="ChronicDiseases" class="form-control" rows="3"></textarea>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Allergies" class="form-label">@L["allergies"]</label>
+        <textarea asp-for="Allergies" class="form-control" rows="2"></textarea>
+    </div>
+    <div class="d-flex gap-2">
+        <button class="btn btn-primary">@L["save"]</button>
+        <a class="btn btn-outline-secondary" asp-action="Open" asp-route-id="@Model.SessionId">@L["nav_home"]</a>
+    </div>
+</form>

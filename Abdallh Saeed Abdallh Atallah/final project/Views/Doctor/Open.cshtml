@@ -1,0 +1,94 @@
+@model DoctorFileVm
+@{
+    var mode = ViewData["Mode"] as AccessMode?;
+    string Dt(DateTime d) => d.ToLocalTime().ToString("yyyy-MM-dd HH:mm");
+}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+    <div>
+        <h2 class="h4 mb-0">@Model.Patient.FullName</h2>
+        <div class="text-muted small">@L["national_id"]: @Model.NationalId</div>
+        <span class="badge @(mode == AccessMode.Emergency ? "bg-danger" : "bg-secondary")">@(mode == AccessMode.Emergency ? L["mode_emergency"] : L["mode_scan"])</span>
+    </div>
+    <form asp-controller="File" asp-action="Close" asp-route-id="@Model.SessionId" method="post">
+        <button class="btn btn-warning">@L["close_file"]</button>
+    </form>
+</div>
+
+<div class="card mb-3">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <span class="fw-bold">@L["medical_info"]</span>
+        <a class="btn btn-sm btn-outline-primary" asp-action="EditMedicalInfo" asp-route-sid="@Model.SessionId">@L["edit"]</a>
+    </div>
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-3">@L["blood_type"]</dt><dd class="col-sm-9">@(Model.Info.BloodType ?? L["none"])</dd>
+            <dt class="col-sm-3">@L["chronic"]</dt><dd class="col-sm-9">@(Model.Info.ChronicDiseases ?? L["none"])</dd>
+            <dt class="col-sm-3">@L["allergies"]</dt><dd class="col-sm-9">@(Model.Info.Allergies ?? L["none"])</dd>
+        </dl>
+    </div>
+</div>
+
+<div class="card mb-3">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <span class="fw-bold">@L["illnesses"]</span>
+        <a class="btn btn-sm btn-success" asp-action="EditIllness" asp-route-sid="@Model.SessionId">@L["add"]</a>
+    </div>
+    <div class="card-body">
+        @if (!Model.Illnesses.Any()) { <p class="text-muted mb-0">@L["none"]</p> }
+        @foreach (var i in Model.Illnesses)
+        {
+            <div class="border rounded p-2 mb-2">
+                <div class="d-flex justify-content-between">
+                    <div class="fw-bold">@i.Title</div>
+                    <a class="btn btn-sm btn-outline-primary" asp-action="EditIllness" asp-route-sid="@Model.SessionId" asp-route-id="@i.Id">@L["edit"]</a>
+                </div>
+                <div>@i.Diagnosis</div>
+                @if (!string.IsNullOrWhiteSpace(i.Notes)) { <div class="text-muted small">@i.Notes</div> }
+                <div class="text-muted small">@i.DoctorName • @Dt(i.CreatedAt)</div>
+            </div>
+        }
+    </div>
+</div>
+
+<div class="card mb-3">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <span class="fw-bold">@L["medications"]</span>
+        <a class="btn btn-sm btn-success" asp-action="EditPrescription" asp-route-sid="@Model.SessionId">@L["add"]</a>
+    </div>
+    <div class="card-body">
+        @if (!Model.Medications.Any()) { <p class="text-muted mb-0">@L["none"]</p> }
+        @foreach (var m in Model.Medications)
+        {
+            <div class="border rounded p-2 mb-2">
+                <div class="d-flex justify-content-between">
+                    <div class="fw-bold">
+                        @m.Name
+                        <span class="badge @(m.IsCurrent ? "bg-success" : "bg-secondary")">@(m.IsCurrent ? L["current"] : L["stopped"])</span>
+                    </div>
+                    <a class="btn btn-sm btn-outline-primary" asp-action="EditPrescription" asp-route-sid="@Model.SessionId" asp-route-id="@m.Id">@L["edit"]</a>
+                </div>
+                <div>@m.Dose @if(!string.IsNullOrWhiteSpace(m.Frequency)){<text>• @m.Frequency</text>}</div>
+                <div class="text-muted small">@m.DoctorName • @Dt(m.CreatedAt)</div>
+            </div>
+        }
+    </div>
+</div>
+
+<div class="card mb-3">
+    <div class="card-header fw-bold">@L["labs"]</div>
+    <div class="card-body">
+        @if (!Model.Labs.Any()) { <p class="text-muted mb-0">@L["none"]</p> }
+        @foreach (var lab in Model.Labs)
+        {
+            <div class="border rounded p-2 mb-2">
+                <div class="fw-bold">@lab.TestName</div>
+                <div>@lab.Summary</div>
+                <div class="text-muted small">@lab.LabDoctorName • @Dt(lab.CreatedAt)</div>
+                @if (lab.StoredName != null)
+                {
+                    <a class="btn btn-outline-primary btn-sm mt-1" asp-controller="Lab" asp-action="Download" asp-route-id="@lab.Id">@L["download"] (@lab.FileName)</a>
+                }
+            </div>
+        }
+    </div>
+</div>

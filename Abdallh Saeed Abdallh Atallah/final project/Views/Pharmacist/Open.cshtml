@@ -1,0 +1,59 @@
+﻿@model PharmacyFileVm
+@{
+    var mode = ViewData["Mode"] as AccessMode?;
+    string Dt(DateTime d) => d.ToLocalTime().ToString("yyyy-MM-dd HH:mm");
+}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+    <div>
+        <h2 class="h4 mb-0">@Model.Patient.FullName</h2>
+        <div class="text-muted small">@L["national_id"]: @Model.NationalId</div>
+        <span class="badge @(mode == AccessMode.Emergency ? "bg-danger" : "bg-secondary")">@(mode == AccessMode.Emergency ? L["mode_emergency"] : L["mode_scan"])</span>
+    </div>
+    <form asp-controller="File" asp-action="Close" asp-route-id="@Model.SessionId" method="post">
+        <button class="btn btn-warning">@L["close_file"]</button>
+    </form>
+</div>
+
+<div class="card mb-3">
+    <div class="card-header fw-bold">@L["medications"]</div>
+    <div class="card-body">
+        @if (!Model.Prescriptions.Any()) { <p class="text-muted mb-0">@L["none"]</p> }
+        @foreach (var m in Model.Prescriptions)
+        {
+            <div class="border rounded p-2 mb-2">
+                <div class="fw-bold">
+                    @m.Name
+                    <span class="badge @(m.IsCurrent ? "bg-success" : "bg-secondary")">@(m.IsCurrent ? L["current"] : L["stopped"])</span>
+                </div>
+                <div>@m.Dose @if(!string.IsNullOrWhiteSpace(m.Frequency)){<text>â€¢ @m.Frequency</text>}</div>
+                <div class="text-muted small">@m.DoctorName â€¢ @Dt(m.CreatedAt)</div>
+            </div>
+        }
+        <div class="alert alert-info small mb-0 mt-2">@L["role_Pharmacist"]</div>
+    </div>
+</div>
+
+<div class="card mb-3">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <span class="fw-bold">@L["given_meds"]</span>
+        <a class="btn btn-sm btn-success" asp-action="Dispense" asp-route-sid="@Model.SessionId">@L["add"]</a>
+    </div>
+    <div class="card-body">
+        @if (!Model.Dispensed.Any()) { <p class="text-muted mb-0">@L["none"]</p> }
+        @foreach (var g in Model.Dispensed)
+        {
+            <div class="border rounded p-2 mb-2">
+                <div class="d-flex justify-content-between">
+                    <div class="fw-bold">@g.MedicationName <span class="text-muted fw-normal">@g.Dose</span></div>
+                    @if (g.GivenById == Model.ViewerId)
+                    {
+                        <a class="btn btn-sm btn-outline-primary" asp-action="Dispense" asp-route-sid="@Model.SessionId" asp-route-id="@g.Id">@L["edit"]</a>
+                    }
+                </div>
+                @if (!string.IsNullOrWhiteSpace(g.Notes)) { <div class="text-muted small">@g.Notes</div> }
+                <div class="text-muted small">@g.GivenByName (@L["role_Pharmacist"]) â€¢ @Dt(g.GivenAt)</div>
+            </div>
+        }
+    </div>
+</div>
+

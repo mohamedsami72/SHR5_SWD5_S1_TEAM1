@@ -1,0 +1,28 @@
+@model PrescriptionEditVm
+<h2 class="h4 mb-3">@(Model.Id == 0 ? L["add_medication"] : L["edit"])</h2>
+<form asp-action="EditPrescription" method="post" class="card card-body">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <input type="hidden" asp-for="SessionId" />
+    <input type="hidden" asp-for="Id" />
+    <div class="mb-3">
+        <label asp-for="Name" class="form-label">@L["med_name"]</label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Dose" class="form-label">@L["dose"]</label>
+        <input asp-for="Dose" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Frequency" class="form-label">@L["frequency"]</label>
+        <input asp-for="Frequency" class="form-control" />
+    </div>
+    <div class="form-check mb-3">
+        <input asp-for="IsCurrent" class="form-check-input" />
+        <label asp-for="IsCurrent" class="form-check-label">@L["current"]</label>
+    </div>
+    <div class="d-flex gap-2">
+        <button class="btn btn-primary">@L["save"]</button>
+        <a class="btn btn-outline-secondary" asp-action="Open" asp-route-id="@Model.SessionId">@L["nav_home"]</a>
+    </div>
+</form>

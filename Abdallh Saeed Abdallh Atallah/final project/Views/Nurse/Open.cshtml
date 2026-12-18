@@ -1,0 +1,67 @@
+﻿@model NurseFileVm
+@{
+    var mode = ViewData["Mode"] as AccessMode?;
+    string Dt(DateTime d) => d.ToLocalTime().ToString("yyyy-MM-dd HH:mm");
+}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+    <div>
+        <h2 class="h4 mb-0">@Model.Patient.FullName</h2>
+        <div class="text-muted small">@L["national_id"]: @Model.NationalId</div>
+        <span class="badge @(mode == AccessMode.Emergency ? "bg-danger" : "bg-secondary")">@(mode == AccessMode.Emergency ? L["mode_emergency"] : L["mode_scan"])</span>
+    </div>
+    <form asp-controller="File" asp-action="Close" asp-route-id="@Model.SessionId" method="post">
+        <button class="btn btn-warning">@L["close_file"]</button>
+    </form>
+</div>
+
+<div class="card mb-3">
+    <div class="card-header fw-bold">@L["medical_info"] (@L["role_Nurse"] - read only)</div>
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-3">@L["blood_type"]</dt><dd class="col-sm-9">@(Model.Info.BloodType ?? L["none"])</dd>
+            <dt class="col-sm-3">@L["chronic"]</dt><dd class="col-sm-9">@(Model.Info.ChronicDiseases ?? L["none"])</dd>
+            <dt class="col-sm-3">@L["allergies"]</dt><dd class="col-sm-9">@(Model.Info.Allergies ?? L["none"])</dd>
+        </dl>
+    </div>
+</div>
+
+<div class="card mb-3">
+    <div class="card-header fw-bold">@L["current_meds"]</div>
+    <div class="card-body">
+        @if (!Model.CurrentMedications.Any()) { <p class="text-muted mb-0">@L["none"]</p> }
+        @foreach (var m in Model.CurrentMedications)
+        {
+            <div class="border rounded p-2 mb-2">
+                <div class="fw-bold">@m.Name</div>
+                <div>@m.Dose @if(!string.IsNullOrWhiteSpace(m.Frequency)){<text>â€¢ @m.Frequency</text>}</div>
+                <div class="text-muted small">@m.DoctorName</div>
+            </div>
+        }
+        <div class="alert alert-info small mb-0 mt-2">@L["role_Nurse"]</div>
+    </div>
+</div>
+
+<div class="card mb-3">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <span class="fw-bold">@L["given_meds"]</span>
+        <a class="btn btn-sm btn-success" asp-action="Administer" asp-route-sid="@Model.SessionId">@L["add"]</a>
+    </div>
+    <div class="card-body">
+        @if (!Model.AdministrationHistory.Any()) { <p class="text-muted mb-0">@L["none"]</p> }
+        @foreach (var g in Model.AdministrationHistory)
+        {
+            <div class="border rounded p-2 mb-2">
+                <div class="d-flex justify-content-between">
+                    <div class="fw-bold">@g.MedicationName <span class="text-muted fw-normal">@g.Dose</span></div>
+                    @if (g.GivenById == Model.ViewerId)
+                    {
+                        <a class="btn btn-sm btn-outline-primary" asp-action="Administer" asp-route-sid="@Model.SessionId" asp-route-id="@g.Id">@L["edit"]</a>
+                    }
+                </div>
+                @if (!string.IsNullOrWhiteSpace(g.Notes)) { <div class="text-muted small">@g.Notes</div> }
+                <div class="text-muted small">@g.GivenByName (@L["role_Nurse"]) â€¢ @Dt(g.GivenAt)</div>
+            </div>
+        }
+    </div>
+</div>
+
